@@ -9,7 +9,7 @@ Two Arma 3 mods which belong together. Private repo: they build on the mod HAFM 
 
 - **Needs:** CBA, HAFM NAVY Weapons and Core (Workshop 1523363834), HAFM NAVY (Workshop 1118982882)
 - **Install both together.** The fleet needs the patch, the patch also works alone.
-- **Used by:** KP Liberation, branch `v97.0.0` of Nicoman55/KP-Liberation
+- **Used by:** KP Liberation, branch `v97.0.0` of Nicoman55/arma3-kp-liberation
 - **Changes:** `CHANGES.md` in each folder
 
 `fn_cruiseMove.sqf` is the work of Chris (Nicoman).
