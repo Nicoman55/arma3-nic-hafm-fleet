@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project name="NIC_Fleet">
+	<Package name="Main">
+		<Key ID="STR_NIC_FLEET_SUNK">
+			<Original>Enemy warship destroyed: %1! Ships left in the enemy fleet: %2.</Original>
+			<English>Enemy warship destroyed: %1! Ships left in the enemy fleet: %2.</English>
+			<German>Feindliches Kriegsschiff zerstört: %1! Verbleibende Schiffe der feindlichen Flotte: %2.</German>
+		</Key>
+		<Key ID="STR_NIC_FLEET_VICTORY_RADIO">
+			<Original>All units, this is HQ. The last enemy warship is gone. I repeat: the enemy fleet no longer exists. The sky and the sea are yours again. Outstanding work!</Original>
+			<English>All units, this is HQ. The last enemy warship is gone. I repeat: the enemy fleet no longer exists. The sky and the sea are yours again. Outstanding work!</English>
+			<German>An alle Einheiten, hier HQ. Das letzte feindliche Kriegsschiff ist Geschichte. Ich wiederhole: Die feindliche Flotte existiert nicht mehr. Himmel und See gehören wieder euch. Hervorragende Arbeit!</German>
+		</Key>
+		<Key ID="STR_NIC_FLEET_VICTORY_TITLE">
+			<Original>THE ENEMY FLEET IS DESTROYED</Original>
+			<English>THE ENEMY FLEET IS DESTROYED</English>
+			<German>DIE FEINDLICHE FLOTTE IST VERNICHTET</German>
+		</Key>
+		<Key ID="STR_NIC_FLEET_VICTORY_TEXT">
+			<Original>Warships on the bottom of the sea: %1&lt;br/&gt;No more drones. No more shells out of nowhere.&lt;br/&gt;You may fall to the ground and cry now.</Original>
+			<English>Warships on the bottom of the sea: %1&lt;br/&gt;No more drones. No more shells out of nowhere.&lt;br/&gt;You may fall to the ground and cry now.</English>
+			<German>Kriegsschiffe auf dem Meeresgrund: %1&lt;br/&gt;Keine Drohnen mehr. Keine Granaten aus dem Nichts.&lt;br/&gt;Ihr dürft jetzt zu Boden sinken und weinen.</German>
+		</Key>
+		<Key ID="STR_NIC_FLEET_CRY">
+			<Original>Fall to the ground and cry with relief</Original>
+			<English>Fall to the ground and cry with relief</English>
+			<German>Zu Boden sinken und vor Erleichterung weinen</German>
+		</Key>
+		<Key ID="STR_NIC_FLEET_CRY_STOP">
+			<Original>Pull yourself together</Original>
+			<English>Pull yourself together</English>
+			<German>Sich wieder zusammenreißen</German>
+		</Key>
+	</Package>
+</Project>

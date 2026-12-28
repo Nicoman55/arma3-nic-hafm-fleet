@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project name="NIC_HAFM_Patch">
+	<Package name="Main">
+		<Key ID="STR_NIC_HAFM_WARN_DRONE">
+			<Original>Incoming naval gunfire! An enemy warship is shelling you and one of its drones is watching you from above. Break contact, get under cover, or shoot the drone down!</Original>
+			<English>Incoming naval gunfire! An enemy warship is shelling you and one of its drones is watching you from above. Break contact, get under cover, or shoot the drone down!</English>
+			<German>Schiffsartillerie! Ein feindliches Kriegsschiff beschießt euch, und eine seiner Drohnen beobachtet euch von oben. Setzt euch ab, geht in Deckung oder schießt die Drohne ab!</German>
+		</Key>
+		<Key ID="STR_NIC_HAFM_WARN_DRONE_SHORT">
+			<Original>Naval gunfire! A drone is watching you again. Move!</Original>
+			<English>Naval gunfire! A drone is watching you again. Move!</English>
+			<German>Schiffsartillerie! Eine Drohne beobachtet euch wieder. Weg da!</German>
+		</Key>
+		<Key ID="STR_NIC_HAFM_WARN_SHIP">
+			<Original>Incoming naval gunfire! An enemy warship can see you. Get out of its sight!</Original>
+			<English>Incoming naval gunfire! An enemy warship can see you. Get out of its sight!</English>
+			<German>Schiffsartillerie! Ein feindliches Kriegsschiff hat euch im Blick. Verschwindet aus seiner Sicht!</German>
+		</Key>
+		<Key ID="STR_NIC_HAFM_WARN_SHIP_SHORT">
+			<Original>Naval gunfire! The ship can see you. Get out of its sight!</Original>
+			<English>Naval gunfire! The ship can see you. Get out of its sight!</English>
+			<German>Schiffsartillerie! Das Schiff sieht euch. Raus aus seiner Sicht!</German>
+		</Key>
+		<Key ID="STR_NIC_HAFM_WARNER">
+			<Original>Drone Warner</Original>
+			<English>Drone Warner</English>
+			<German>Drohnenwarner</German>
+		</Key>
+		<Key ID="STR_NIC_HAFM_WARNER_TEXT">
+			<Original>Beeps when an enemy drone is closer than 1500 m. The closer, the faster. It does not show the direction. Double click: volume.</Original>
+			<English>Beeps when an enemy drone is closer than 1500 m. The closer, the faster. It does not show the direction. Double click: volume.</English>
+			<German>Piept, wenn eine feindliche Drohne näher als 1500 m ist. Je näher, desto schneller. Die Richtung zeigt er nicht. Doppelklick: Lautst?rke.</German>
+		</Key>
+		<Key ID="STR_NIC_HAFM_WARNER_MENU">
+			<Original>Volume Control</Original>
+			<English>Volume Control</English>
+			<German>Lautst?rke</German>
+		</Key>
+		<Key ID="STR_NIC_HAFM_WARNER_MENU_TIP">
+			<Original>Set the volume of the beep</Original>
+			<English>Set the volume of the beep</English>
+			<German>Lautst?rke des Pieptons einstellen</German>
+		</Key>
+		<Key ID="STR_NIC_HAFM_WARNER_TITLE">
+			<Original>Drone Warner - Volume Control</Original>
+			<English>Drone Warner - Volume Control</English>
+			<German>Drohnenwarner - Lautst?rke</German>
+		</Key>
+		<Key ID="STR_NIC_HAFM_WARNER_SILENT">
+			<Original>silent</Original>
+			<English>silent</English>
+			<German>stumm</German>
+		</Key>
+		<Key ID="STR_NIC_HAFM_ALERT_TITLE">
+			<Original>ALERT! HQ High Command emergency warning!</Original>
+			<English>ALERT! HQ High Command emergency warning!</English>
+			<German>ALARM! Dringende Warnung vom HQ!</German>
+		</Key>
+		<Key ID="STR_NIC_HAFM_ALERT_HEAT">
+			<Original>Cruise missile heat signature detected!</Original>
+			<English>Cruise missile heat signature detected!</English>
+			<German>Hitzesignatur eines Marschflugkörpers erkannt!</German>
+		</Key>
+		<Key ID="STR_NIC_HAFM_ALERT_POINT">
+			<Original>Impact point: %1 m to the %2 of your current position!</Original>
+			<English>Impact point: %1 m to the %2 of your current position!</English>
+			<German>Einschlagpunkt: %1 m in Richtung %2 von deiner Position!</German>
+		</Key>
+		<Key ID="STR_NIC_HAFM_ALERT_HERE">
+			<Original>Impact point: YOUR current position!</Original>
+			<English>Impact point: YOUR current position!</English>
+			<German>Einschlagpunkt: DEINE Position!</German>
+		</Key>
+		<Key ID="STR_NIC_HAFM_ALERT_ETA">
+			<Original>ETA: %1 s</Original>
+			<English>ETA: %1 s</English>
+			<German>Einschlag in: %1 s</German>
+		</Key>
+		<Key ID="STR_NIC_HAFM_ALERT_RUN">
+			<Original>Escape route: Move to the %1 NOW or get behind cover!</Original>
+			<English>Escape route: Move to the %1 NOW or get behind cover!</English>
+			<German>Fluchtweg: SOFORT nach %1 oder hinter eine Deckung!</German>
+		</Key>
+		<Key ID="STR_NIC_HAFM_ALERT_SAFE">
+			<Original>Safe distance. Take cover!</Original>
+			<English>Safe distance. Take cover!</English>
+			<German>Sicherer Abstand. In Deckung!</German>
+		</Key>
+		<Key ID="STR_NIC_HAFM_DIR_N">
+			<Original>North</Original>
+			<English>North</English>
+			<German>Norden</German>
+		</Key>
+		<Key ID="STR_NIC_HAFM_DIR_NE">
+			<Original>North East</Original>
+			<English>North East</English>
+			<German>Nordosten</German>
+		</Key>
+		<Key ID="STR_NIC_HAFM_DIR_E">
+			<Original>East</Original>
+			<English>East</English>
+			<German>Osten</German>
+		</Key>
+		<Key ID="STR_NIC_HAFM_DIR_SE">
+			<Original>South East</Original>
+			<English>South East</English>
+			<German>Südosten</German>
+		</Key>
+		<Key ID="STR_NIC_HAFM_DIR_S">
+			<Original>South</Original>
+			<English>South</English>
+			<German>Süden</German>
+		</Key>
+		<Key ID="STR_NIC_HAFM_DIR_SW">
+			<Original>South West</Original>
+			<English>South West</English>
+			<German>Südwesten</German>
+		</Key>
+		<Key ID="STR_NIC_HAFM_DIR_W">
+			<Original>West</Original>
+			<English>West</English>
+			<German>Westen</German>
+		</Key>
+		<Key ID="STR_NIC_HAFM_DIR_NW">
+			<Original>North West</Original>
+			<English>North West</English>
+			<German>Nordwesten</German>
+		</Key>
+	</Package>
+</Project>
