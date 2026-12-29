@@ -6,8 +6,10 @@
 params ["_ship"];
 _ship setVariable ["NIC_DRONE_waiting", []];
 _ship setVariable ["NIC_DRONE_takeOver", []];
+_ship setVariable ["NIC_DRONE_searchOrders", []];
 private _list = (_ship getVariable ["NIC_DRONE_list", []]) select {alive _x};
 if (_list isEqualTo []) exitWith {};
+{_x setVariable ["NIC_DRONE_search", []];} forEach _list;
 private _ships = NIC_FLEET_ships select {alive _x && {_x != _ship} && {(_x getVariable ["NIC_SERVICE_state", ""]) == ""} && {(_x getVariable ["NIC_FLEET_role", ""]) == ""}};
 if (_ships isNotEqualTo []) exitWith {
 	{

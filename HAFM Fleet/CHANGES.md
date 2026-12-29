@@ -2,6 +2,18 @@
 
 The enemy fleet for KP Liberation: several warships with own patrols and drones, runs on the server. Replaces the mods Patrol Test and Drone Test (do not load them together). Needs CBA, HAFM and the NIC HAFM Fleet Patch (weapons, damage, warnings).
 
+## 0.20 (29.12.2026)
+- Joint attack at difficulty 7: the drones report to every attack ship (NIC_DRONE_fnc_share). Ships still stop only for what their own drones have found.
+
+## 0.19 (29.12.2026)
+- NIC_DRONE_fnc_search: ships within 12 km send 2 to 4 extra drones to search a place, used by KP Liberation for sectors under assault.
+
+## 0.18 (29.12.2026)
+- Drones notice radar stations from 2500 m (was 1200 m, like any static weapon).
+
+## 0.17 (29.12.2026)
+- Supplies of the tanker by difficulty: 10, 15, 20, 25, 30, 35, 40, 50 services at level 0 to 7 (was 10).
+
 ## 0.16 (28.12.2026)
 - Headless clients: ships and drones stay on the server. ACE Headless skips them, and if a script hands a group over anyway, the server takes it back (log NIC_FLEET|LOCAL).
 

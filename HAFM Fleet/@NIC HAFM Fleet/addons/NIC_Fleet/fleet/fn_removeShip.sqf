@@ -34,7 +34,7 @@ if (_delete) then {
 		_drone setVariable ["NIC_DRONE_home", _new];
 		_drone setVariable ["NIC_DRONE_state", "return"];
 		_drone setVariable ["NIC_DRONE_overLand", false];
-		_drone setVariable ["NIC_DRONE_roam", false];
+		_drone setVariable ["NIC_DRONE_roam", false]; _drone setVariable ["NIC_DRONE_search", []];
 		_drone setVariable ["NIC_DRONE_goalTime", -100];
 		_new setVariable ["NIC_DRONE_list", (_new getVariable ["NIC_DRONE_list", []]) + [_drone]];
 		["ORPHAN", format ["D%1 lost its ship %2 and flies to ship %3, %4 m", _drone getVariable ["NIC_DRONE_id", 0], _id, _new getVariable ["NIC_FLEET_id", 0], round (_drone distance2D _new)], true] call NIC_DRONE_fnc_log;
@@ -44,6 +44,7 @@ _ship setVariable ["NIC_DRONE_list", []];
 _ship setVariable ["NIC_PATROL_auto", false];
 _ship setVariable ["NIC_PATROL_on", false];
 _ship setVariable ["NIC_HAFM_reports", createHashMap];
+	_ship setVariable ["NIC_DRONE_ownReports", createHashMap];
 
 {deleteMarkerLocal format ["NIC_DRONE_contact%1", _x select 7];} forEach (_ship getVariable ["NIC_DRONE_contacts", []]);
 {deleteMarkerLocal _x;} forEach ((_ship getVariable ["NIC_PATROL_markers", []]) + [format ["NIC_FLEET_ship%1", _id], format ["NIC_FLEET_trail%1", _id]]);

@@ -33,7 +33,7 @@ private _cands = [];
 		private _seen = _veh getVariable ["NIC_HAFM_strikeSeen", -1];
 		if (time - _launched < 12 || {_seen > _launched && {time - _seen < 4}} || {_seen < _launched && {time - _launched < 40 + _d / 100}}) then {_flying = true};
 	};
-	if (_fired < 2 && {!_isReport || {!_selfDefense && {_silo > _reserve} && {_rested} && {([_ship, getPosASL _veh] call NIC_HAFM_fnc_place) select 1}}} && {time - _first >= _reaction} && {_d > (missionNamespace getVariable ["NIC_HAFM_strikeMin", 1200])} && {_d < 100000}) then {_cands pushBack [_d, _x, _veh]};
+	if (_fired < 2 && {!_isReport || {!_selfDefense && {_silo > _reserve} && {_rested} && {([_ship, getPosASL _veh] call NIC_HAFM_fnc_place) select 1} && {(_veh getVariable ["NIC_HAFM_strikeBy", [_ship, 0]]) params ["_by", "_until"]; _by == _ship || {time > _until}}}} && {time - _first >= _reaction} && {_d > (missionNamespace getVariable ["NIC_HAFM_strikeMin", 1200])} && {_d < 100000}) then {_cands pushBack [_d, _x, _veh]};
 } forEach _list;
 if (_flying || {_cands isEqualTo []}) exitWith {};
 private _spotters = [_ship, _grp] call NIC_HAFM_fnc_spotters;
@@ -51,6 +51,7 @@ _cands sort true;
 (_cands select 0) params ["_d", "_key", "_target"];
 
 _ship setVariable ["NIC_HAFM_launching", true];
+_target setVariable ["NIC_HAFM_strikeBy", [_ship, time + 40 + _d / 100]];		// other ships take another target meanwhile (joint attack at level 7)
 _ship animateDoor ["hatch1L", 1];
 [_ship, "STRIKE", format ["cruise missile ordered at %1 %2 m, ship %3 km/h, %4 missiles left", typeOf _target, round _d, round speed _ship, _silo], true] call NIC_HAFM_fnc_gunLog;
 [{

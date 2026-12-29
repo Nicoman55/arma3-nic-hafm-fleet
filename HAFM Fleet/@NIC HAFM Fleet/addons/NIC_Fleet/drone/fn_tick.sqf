@@ -5,6 +5,7 @@
 params ["_ship"];
 private _now = time;
 if (_now - (_ship getVariable ["NIC_DRONE_lastTick", -1]) < 0.5) exitWith {};		// game paused
+private _dt = (_now - (_ship getVariable ["NIC_DRONE_lastTick", _now])) min 5;
 _ship setVariable ["NIC_DRONE_lastTick", _now];
 
 // flight height of this ship, new every day at 3 AM
@@ -36,15 +37,17 @@ private _takeOver = _ship getVariable ["NIC_DRONE_takeOver", []];		// positions 
 	private _id = _drone getVariable ["NIC_DRONE_id", 0];
 	private _pos = getPosWorld _drone;
 	private _air = _now - (_drone getVariable ["NIC_DRONE_start", _now]);
+	private _search = _drone getVariable ["NIC_DRONE_search", []];		// sent to a sector (fn_search): no leash, no replacement
+	private _searching = _search isNotEqualTo [];
 
 	if (!alive _drone) then {
 		// shot down or crashed
 		private _wait = [1800, 30] call NIC_DRONE_fnc_byDifficulty;
 		NIC_FLEET_stats set [2, (NIC_FLEET_stats select 2) + 1];
-		_waiting pushBack [_now + _wait, _pos];
+		if (!_searching) then {_waiting pushBack [_now + _wait, _pos];};
 		_ship setVariable ["NIC_DRONE_list", (_ship getVariable ["NIC_DRONE_list", []]) - [_drone]];
 		{deleteMarkerLocal format [_x, _id];} forEach ["NIC_DRONE_dot%1", "NIC_DRONE_line%1"];
-		["LOST", format ["D%1 after %2 min, replacement in %3 s", _id, (_air / 60) toFixed 1, _wait toFixed 0], true] call NIC_DRONE_fnc_log;
+		["LOST", format ["D%1 after %2 min, %3", _id, (_air / 60) toFixed 1, [format ["replacement in %1 s", _wait toFixed 0], "it was searching, no replacement"] select _searching], true] call NIC_DRONE_fnc_log;
 		[{deleteVehicle _this;}, _drone, 120] call CBA_fnc_waitAndExecute;
 	} else {
 		// battery
@@ -57,6 +60,7 @@ private _takeOver = _ship getVariable ["NIC_DRONE_takeOver", []];		// positions 
 		private _dist = _pos distance2D _ship;
 		private _state = _drone getVariable ["NIC_DRONE_state", "patrol"];
 		private _roam = _drone getVariable ["NIC_DRONE_roam", false];
+		if (_searching && {_pos distance2D (_search select 0) < (_search select 1) + 500}) then {_search set [2, (_search select 2) - _dt * timeMultiplier];};
 		if (_roam && {_fuel < 0.03 || {damage _drone > 0.6}}) exitWith {
 			[_drone, false] call NIC_DRONE_fnc_remove;
 			["GONE", format ["D%1: battery empty, its ship is at the tanker", _id], true] call NIC_DRONE_fnc_log;
@@ -82,6 +86,7 @@ private _takeOver = _ship getVariable ["NIC_DRONE_takeOver", []];		// positions 
 			// way home: the drone flies 60 km/h, the ship slows down to 10 km/h for it. 3 minutes and 5 % in reserve
 			private _need = _use * (_dist / 12 + 180) + 0.05;
 			private _why = "";
+			if (_searching && {_state == "patrol"} && {(_search select 2) <= 0}) then {_why = "search is over";};
 			if (_recall) then {_why = "recall";};
 			if (_air > 60 && {_fuel < _need}) then {_why = "battery low";};
 			if (damage _drone > 0.2 || {((getAllHitPointsDamage _drone) param [2, []]) findIf {_x > 0.3} >= 0}) then {_why = "damaged";};
@@ -98,7 +103,7 @@ private _takeOver = _ship getVariable ["NIC_DRONE_takeOver", []];		// positions 
 				};
 				_drone setVariable ["NIC_DRONE_state", "return"];
 				_drone setVariable ["NIC_DRONE_overLand", false];
-				if (!_recall) then {_takeOver pushBack _pos;};
+				if (!_recall && {!_searching}) then {_takeOver pushBack _pos;};
 				_drone setVariable ["NIC_DRONE_goalTime", -100];
 				_state = "return";
 				["RETURN", format ["D%1: %2 (%3 %4 after %5 min, %6 m to the ship)", _id, _why, (_fuel * 100) toFixed 0, "%", (_air / 60) toFixed 1, _dist toFixed 0], true] call NIC_DRONE_fnc_log;
@@ -129,7 +134,7 @@ private _takeOver = _ship getVariable ["NIC_DRONE_takeOver", []];		// positions 
 			if (_state != "patrol") exitWith {[_ship, _drone] call NIC_DRONE_fnc_watch;};
 			// measured to where the ship will be soon, so scouts ahead are fine and stragglers are called early
 			private _soon = getPosWorld _ship vectorAdd ((velocity _ship) vectorMultiply ((_dist / 16) min 180));
-			if (!_roam && {_pos distance2D _soon > NIC_DRONE_leash}) then {
+			if (!_roam && {!_searching} && {_pos distance2D _soon > NIC_DRONE_leash}) then {
 				if (_now - (_drone getVariable ["NIC_DRONE_leashTime", -100]) > 90) then {
 					_drone setVariable ["NIC_DRONE_leashTime", _now];
 					_drone setVariable ["NIC_DRONE_overLand", false];
@@ -157,6 +162,7 @@ private _look = _now - (_ship getVariable ["NIC_DRONE_lastLook", _now - 2]);
 if (_look >= 1.9) then {
 	_ship setVariable ["NIC_DRONE_lastLook", _now];
 	[_look min 5, _ship] call NIC_DRONE_fnc_eyes;
+	if (round NIC_HAFM_gunDifficulty >= 7) then {[_ship] call NIC_DRONE_fnc_share;};
 	if (!_recall) then {[_ship] call NIC_DRONE_fnc_assign;};
 };
 
@@ -182,8 +188,19 @@ if (_service) exitWith {};
 _waiting = _waiting - [-1];
 _ship setVariable ["NIC_DRONE_waiting", _waiting];
 
+// ordered to search a sector: extra drones, they do not count as patrol
+private _orders = _ship getVariable ["NIC_DRONE_searchOrders", []];
+if (_orders isNotEqualTo []) then {
+	if ((_ship getVariable ["NIC_DRONE_stock", 0]) < 1) exitWith {_ship setVariable ["NIC_DRONE_searchOrders", []];};
+	if (_now < (_ship getVariable ["NIC_DRONE_nextLaunch", 0])) exitWith {};
+	_ship setVariable ["NIC_DRONE_nextLaunch", _now + 10];
+	private _order = _orders deleteAt 0;
+	private _searcher = [_ship, (_order select 0) getPos [(_order select 1) * sqrt random 1, random 360]] call NIC_DRONE_fnc_launch;
+	_searcher setVariable ["NIC_DRONE_search", _order];
+};
+
 // launch, one every 10 seconds
-private _onPatrol = {(_x getVariable ["NIC_DRONE_state", ""]) != "return"} count (_ship getVariable ["NIC_DRONE_list", []]);
+private _onPatrol = {(_x getVariable ["NIC_DRONE_state", ""]) != "return" && {(_x getVariable ["NIC_DRONE_search", []]) isEqualTo []}} count (_ship getVariable ["NIC_DRONE_list", []]);
 if (_onPatrol + count _waiting < (_ship getVariable ["NIC_DRONE_air", round NIC_DRONE_maxAir]) && {_now >= (_ship getVariable ["NIC_DRONE_nextLaunch", 0])}) then {
 	if ((_ship getVariable ["NIC_DRONE_stock", 0]) > 0) then {
 		_ship setVariable ["NIC_DRONE_nextLaunch", _now + 10];

@@ -15,6 +15,10 @@ if (_drone getVariable ["NIC_DRONE_roam", false]) exitWith {
 	_goal
 };
 
+// sent to a sector: around it
+private _search = _drone getVariable ["NIC_DRONE_search", []];
+if (_search isNotEqualTo []) exitWith {(_search select 0) getPos [(_search select 1) * sqrt random 1, random 360]};
+
 private _goal = [];
 private _chance = NIC_DRONE_landChance;
 if (_chance <= 0) then {_chance = 30 * NIC_HAFM_gunDifficulty / 7;};

@@ -9,7 +9,7 @@ params ["_ship", "_seconds"];
 private _left = _ship getVariable ["NIC_FLEET_stop", 0];
 private _rest = ((_ship getVariable ["NIC_FLEET_stopRest", 0]) - _seconds) max 0;
 _ship setVariable ["NIC_FLEET_stopRest", _rest];
-private _reports = _ship getVariable ["NIC_HAFM_reports", createHashMap];
+private _reports = _ship getVariable ["NIC_DRONE_ownReports", createHashMap];		// not for targets of other ships
 
 if (_left <= 0 && {_rest > 0 || {count _reports == 0}}) exitWith {false};
 private _counted = _ship getVariable ["NIC_FLEET_stopCounted", []];

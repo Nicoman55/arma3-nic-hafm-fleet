@@ -25,6 +25,7 @@ if (_obj isKindOf "CAManBase") then {
 } else {
 	call {
 		if (_obj isKindOf "Tank" || {_obj isKindOf "Wheeled_APC_F"}) exitWith {_dist = 2500; _kind = ["APC", "tank"] select (_obj isKindOf "Tank");};
+		if ((toLower typeOf _obj) find "radar" >= 0) exitWith {_dist = 2500; _kind = "radar";};		// large antenna, and it sends (29.12.2026)
 		if (_obj isKindOf "StaticWeapon") exitWith {_dist = 1200; _kind = "static weapon";};
 		if (_obj isKindOf "Air") exitWith {
 			_dist = 3000;

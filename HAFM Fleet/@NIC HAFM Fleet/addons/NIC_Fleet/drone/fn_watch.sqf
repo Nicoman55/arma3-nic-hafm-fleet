@@ -64,7 +64,7 @@ _drone setVariable ["NIC_DRONE_watchTime", _time];
 _drone setVariable ["NIC_DRONE_watchLast", _now];
 if (_end == "" && {_unseen > _search}) then {_end = format ["target lost, nothing found in %1 s", _search toFixed 0];};
 if (_time > 1800) then {_end = "30 in-game minutes are over";};
-if (_spot distance2D _ship > 7000 && {!(_drone getVariable ["NIC_DRONE_roam", false])}) then {_end = "too far away from the ship";};
+if (_spot distance2D _ship > 7000 && {!(_drone getVariable ["NIC_DRONE_roam", false])} && {(_drone getVariable ["NIC_DRONE_search", []]) isEqualTo []}) then {_end = "too far away from the ship";};
 
 if (_end != "") exitWith {
 	["WATCH", format ["D%1 ends the observation: %2", _id, _end], true] call NIC_DRONE_fnc_log;

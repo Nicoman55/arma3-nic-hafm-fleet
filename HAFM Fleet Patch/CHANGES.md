@@ -321,3 +321,7 @@ Config patch for the original HAFM NAVY mods (Workshop 1118982882 and 1523363834
 ## v0.58 (28.12.2026)
 
 * Addon options: section Debug and tests is the last one.
+
+## v0.59 (29.12.2026)
+
+* Cruise missiles at reported targets: a second ship does not fire at a target while the missile of another one is on its way.

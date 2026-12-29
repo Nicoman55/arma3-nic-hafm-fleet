@@ -4,8 +4,8 @@ Two Arma 3 mods which belong together. Private repo: they build on the mod HAFM 
 
 | Folder | Mod | Version | What it does |
 |---|---|---|---|
-| `HAFM Fleet Patch` | NIC HAFM Fleet Patch | v0.58 | Weapons, damage model, CIWS, SAMs, deck guns, cruise missiles and warnings for the HAFM ships |
-| `HAFM Fleet` | NIC HAFM Fleet | 0.16 | The enemy fleet: patrols, drones, tanker group with service, arrival, saving |
+| `HAFM Fleet Patch` | NIC HAFM Fleet Patch | v0.59 | Weapons, damage model, CIWS, SAMs, deck guns, cruise missiles and warnings for the HAFM ships |
+| `HAFM Fleet` | NIC HAFM Fleet | 0.20 | The enemy fleet: patrols, drones, tanker group with service, arrival, saving, search of places for the mission, joint attack at difficulty 7 |
 
 - **Needs:** CBA, HAFM NAVY Weapons and Core (Workshop 1523363834), HAFM NAVY (Workshop 1118982882)
 - **Install both together.** The fleet needs the patch, the patch also works alone.

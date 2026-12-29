@@ -51,6 +51,8 @@ class CfgFunctions {
 			class nextGoal {};
 			class patrolPos {};
 			class remove {};
+			class search {};
+			class share {};
 			class signature {};
 			class steer {};
 			class tick {};

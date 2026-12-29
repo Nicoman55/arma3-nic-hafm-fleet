@@ -16,6 +16,8 @@ NIC_FLEET_number = NIC_FLEET_number + 1;
 ];
 if (_role == "tanker") then {
 	NIC_FLEET_tanker = _ship;
+	// supplies for that many services, by difficulty (Chris, 29.12.2026). A loaded tanker gets its saved number afterwards
+	_ship setVariable ["NIC_SERVICE_supplies", [10, 15, 20, 25, 30, 35, 40, 50] select ((round NIC_HAFM_gunDifficulty max 0) min 7)];
 	_ship setVariable ["NIC_DRONE_stock", 0];
 	_stock = 0;
 };

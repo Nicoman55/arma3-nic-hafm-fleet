@@ -131,7 +131,7 @@ _ship setVariable ["NIC_DRONE_contacts", _contacts - [-1]];
 _contacts = (_ship getVariable ["NIC_DRONE_contacts", []]);
 
 // hand over to the ship, the NIC HAFM Fleet Patch decides what to do: hashValue -> [object, first seen, last seen, position ASL, kind]
-private _old = _ship getVariable ["NIC_HAFM_reports", createHashMap];
+private _old = _ship getVariable ["NIC_DRONE_ownReports", createHashMap];
 private _reports = createHashMap;
 {
 	_x params ["_obj", "", "_seen", "_posASL", "_spotted", "_kind"];
@@ -141,6 +141,7 @@ private _reports = createHashMap;
 	};
 } forEach _contacts;
 _ship setVariable ["NIC_HAFM_reports", _reports];
+_ship setVariable ["NIC_DRONE_ownReports", _reports];		// level 7: fn_share adds those of the other ships
 _ship setVariable ["NIC_DRONE_contacts", _contacts];
 
 // what the drones see of the player, to tune the rules

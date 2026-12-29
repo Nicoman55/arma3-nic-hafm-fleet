@@ -4,18 +4,20 @@
 */
 params ["_ship"];
 private _now = time;
+private _fnc_searches = {(_this getVariable ["NIC_DRONE_search", []]) isNotEqualTo []};		// drones sent to a sector and drones of the patrol do not help each other
 private _free = (_ship getVariable ["NIC_DRONE_list", []]) select {alive _x && {(_x getVariable ["NIC_DRONE_state", ""]) == "patrol"}};
 private _watching = (_ship getVariable ["NIC_DRONE_list", []]) select {alive _x && {(_x getVariable ["NIC_DRONE_state", ""]) == "watch"}};
 
 {
 	_x params ["_obj", "", "_seen", "_spot", "_spotted", "_kind", "_pause", "", "_by"];
 	if (
-		_spotted && {_now > _pause} && {_now - _seen < 10} && {_spot distance2D _ship < 7000 || {(_ship getVariable ["NIC_SERVICE_state", ""]) != ""} || {_ship getVariable ["NIC_SERVICE_back", false]}} && {_free isNotEqualTo []}
+		_spotted && {_now > _pause} && {_now - _seen < 10} && {_spot distance2D _ship < 7000 || {!isNull _by && {_by call _fnc_searches}} || {(_ship getVariable ["NIC_SERVICE_state", ""]) != ""} || {_ship getVariable ["NIC_SERVICE_back", false]}} && {_by in _free || {(_free findIf {(_x call _fnc_searches) isEqualTo (!isNull _by && {_by call _fnc_searches})}) >= 0}}
 		&& {_watching findIf {(_x getVariable ["NIC_DRONE_spot", [0, 0, 0]]) distance2D _spot < 500} < 0}
 	) then {
 		private _drone = _by;
 		if !(_drone in _free) then {
-			private _list = _free apply {[_x distance2D _spot, _x getVariable ["NIC_DRONE_id", 0], _x]};
+			private _far = !isNull _by && {_by call _fnc_searches};
+			private _list = (_free select {(_x call _fnc_searches) isEqualTo _far}) apply {[_x distance2D _spot, _x getVariable ["NIC_DRONE_id", 0], _x]};
 			_list sort true;
 			_drone = (_list select 0) select 2;
 		};
@@ -33,9 +35,11 @@ private _watching = (_ship getVariable ["NIC_DRONE_list", []]) select {alive _x 
 {
 	private _lead = _x;
 	private _has = (_ship getVariable ["NIC_DRONE_list", []]) findIf {alive _x && {(_x getVariable ["NIC_DRONE_state", ""]) == "support"} && {(_x getVariable ["NIC_DRONE_lead", objNull]) == _lead}};
-	if (_has < 0 && {_free isNotEqualTo []}) then {
+	private _far = _lead call _fnc_searches;
+	private _helpers = _free select {(_x call _fnc_searches) isEqualTo _far};
+	if (_has < 0 && {_helpers isNotEqualTo []}) then {
 		private _spot = _lead getVariable ["NIC_DRONE_spot", getPosWorld _lead];
-		private _list = _free apply {[_x distance2D _spot, _x getVariable ["NIC_DRONE_id", 0], _x]};
+		private _list = _helpers apply {[_x distance2D _spot, _x getVariable ["NIC_DRONE_id", 0], _x]};
 		_list sort true;
 		private _drone = (_list select 0) select 2;
 		_free = _free - [_drone];
