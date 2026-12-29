@@ -2,6 +2,9 @@
 
 The enemy fleet for KP Liberation: several warships with own patrols and drones, runs on the server. Replaces the mods Patrol Test and Drone Test (do not load them together). Needs CBA, HAFM and the NIC HAFM Fleet Patch (weapons, damage, warnings).
 
+## 0.21 (29.12.2026)
+- Without the HAFM mods this mod is skipped by the game, no error message. Part of the Chris Liberation Pack.
+
 ## 0.20 (29.12.2026)
 - Joint attack at difficulty 7: the drones report to every attack ship (NIC_DRONE_fnc_share). Ships still stop only for what their own drones have found.
 

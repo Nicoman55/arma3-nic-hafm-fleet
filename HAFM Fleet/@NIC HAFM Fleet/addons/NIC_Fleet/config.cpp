@@ -6,6 +6,7 @@ class CfgPatches {
 		weapons[] = {};
 		requiredVersion = 2.0;
 		requiredAddons[] = {"cba_main", "A3_Functions_F", "NIC_HAFM_Patch"};
+		skipWhenMissingDependencies = 1;		// without the HAFM mods this addon stays asleep (Chris Liberation Pack)
 	};
 };
 

@@ -60,6 +60,7 @@ class CfgPatches {
 		weapons[] = {"NIC_HAFM_DroneWarner"};
 		requiredVersion = 2.0;
 		requiredAddons[] = {"HAFM_Navy_Config", "HAFM_Navy_Core", "A3_Weapons_F", "A3_Ui_F", "cba_main", "cba_common", "cba_ui"};
+		skipWhenMissingDependencies = 1;		// without the HAFM mods this addon stays asleep (Chris Liberation Pack)
 	};
 };
 
